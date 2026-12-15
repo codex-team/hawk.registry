@@ -184,6 +184,16 @@
       "arguments": {}
     },
     {
+      "name": "cron-tasks/impact-scoring",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "classic",
+        "x-max-priority": 2
+      }
+    },
+    {
       "name": "cron-tasks/limiter",
       "vhost": "/",
       "durable": true,
@@ -362,6 +372,14 @@
       "destination": "cron-tasks/archiver",
       "destination_type": "queue",
       "routing_key": "cron-tasks/archiver",
+      "arguments": {}
+    },
+    {
+      "source": "cron-tasks",
+      "vhost": "/",
+      "destination": "cron-tasks/impact-scoring",
+      "destination_type": "queue",
+      "routing_key": "cron-tasks/impact-scoring",
       "arguments": {}
     },
     {
